@@ -240,6 +240,8 @@ type Usage struct {
 
 	// OpenRouter Params
 	Cost any `json:"cost,omitempty"`
+	// TokenForge Params
+	Currency string `json:"currency,omitempty"`
 }
 
 type OpenAIVideoResponse struct {

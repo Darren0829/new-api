@@ -564,6 +564,9 @@ type ClaudeUsage struct {
 	ClaudeCacheCreation5mTokens int                  `json:"claude_cache_creation_5_m_tokens"`
 	ClaudeCacheCreation1hTokens int                  `json:"claude_cache_creation_1_h_tokens"`
 	ServerToolUse               *ClaudeServerToolUse `json:"server_tool_use,omitempty"`
+	// TokenForge Params (customer-facing charge, USD)
+	Cost     any    `json:"cost,omitempty"`
+	Currency string `json:"currency,omitempty"`
 }
 
 type ClaudeCacheCreationUsage struct {

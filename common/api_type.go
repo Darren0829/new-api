@@ -77,6 +77,8 @@ func ChannelType2APIType(channelType int) (int, bool) {
 		apiType = constant.APITypeCodex
 	case constant.ChannelTypeAdvancedCustom:
 		apiType = constant.APITypeAdvancedCustom
+	case constant.ChannelTypeTokenForge:
+		apiType = constant.APITypeTokenForge
 	}
 	if apiType == -1 {
 		return constant.APITypeOpenAI, false

@@ -2963,6 +2963,8 @@
     "OpenAI, Anthropic, Google, etc.": "OpenAI、Anthropic、Google 等",
     "OpenAIMax": "OpenAIMax",
     "OpenRouter": "OpenRouter",
+    "TokenForge": "TokenForge",
+    "TokenForge is an OpenAI-compatible upstream that injects the customer-facing charge into responses as usage.cost + usage.currency (USD). Streaming requires the upstream to support stream_options.include_usage.": "TokenForge 是 OpenAI 兼容的上游，会在响应中注入面向客户的费用（usage.cost + usage.currency，单位美元）。流式请求需要上游支持 stream_options.include_usage。",
     "opens in an external client. Trigger it from the sidebar or API key actions to launch the configured application.": "在外部客户端中打开。从侧边栏或 API 密钥操作中触发，以启动配置的应用。",
     "Operation": "操作",
     "operation and charging behavior": "运营和收费行为产生的法律责任",

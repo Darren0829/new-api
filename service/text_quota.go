@@ -156,7 +156,25 @@ func composeTieredTextQuota(relayInfo *relaycommon.RelayInfo, summary textQuotaS
 	return tieredQuota + int(summary.ToolCallSurchargeQuota.Round(0).IntPart())
 }
 
+// CalculateUsageCost returns the customer-facing USD cost of a request,
+// derived from the same Quota that PostTextConsumeQuota will settle.
+// Uses decimal arithmetic to avoid float drift (1 USD = common.QuotaPerUnit Quota).
+func CalculateUsageCost(ctx *gin.Context, relayInfo *relaycommon.RelayInfo, usage *dto.Usage) float64 {
+	summary := CalculateTextQuotaSummary(ctx, relayInfo, usage)
+	return decimal.NewFromInt(int64(summary.Quota)).
+		Div(decimal.NewFromFloat(common.QuotaPerUnit)).
+		InexactFloat64()
+}
+
 func calculateTextQuotaSummary(ctx *gin.Context, relayInfo *relaycommon.RelayInfo, usage *dto.Usage) textQuotaSummary {
+	return CalculateTextQuotaSummary(ctx, relayInfo, usage)
+}
+
+// CalculateTextQuotaSummary computes the final billed Quota for a text request
+// using the same accounting path as PostTextConsumeQuota. Exported so that
+// provider-side features (e.g. TokenForge usage.cost) can derive the exact
+// customer-facing charge from the same usage object that settles billing.
+func CalculateTextQuotaSummary(ctx *gin.Context, relayInfo *relaycommon.RelayInfo, usage *dto.Usage) textQuotaSummary {
 	summary := textQuotaSummary{
 		ModelName:            relayInfo.OriginModelName,
 		TokenName:            ctx.GetString("token_name"),

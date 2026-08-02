@@ -2963,6 +2963,8 @@
     "OpenAI, Anthropic, Google, etc.": "OpenAI, Anthropic, Google, etc.",
     "OpenAIMax": "OpenAIMax",
     "OpenRouter": "OpenRouter",
+    "TokenForge": "TokenForge",
+    "TokenForge is an OpenAI-compatible upstream that injects the customer-facing charge into responses as usage.cost + usage.currency (USD). Streaming requires the upstream to support stream_options.include_usage.": "TokenForge is an OpenAI-compatible upstream that injects the customer-facing charge into responses as usage.cost + usage.currency (USD). Streaming requires the upstream to support stream_options.include_usage.",
     "opens in an external client. Trigger it from the sidebar or API key actions to launch the configured application.": "opens in an external client. Trigger it from the sidebar or API key actions to launch the configured application.",
     "Operation": "Operation",
     "operation and charging behavior": "operation and charging behavior",

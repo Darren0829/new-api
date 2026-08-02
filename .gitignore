@@ -36,3 +36,6 @@ data/
 token_estimator_test.go
 skills-lock.json
 .playwright-mcp
+/tokenforgecloud-backend-aima3-provider-benchmark
+/docs
+test_tokenforge.sh
